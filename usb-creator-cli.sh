@@ -100,7 +100,7 @@ then
 	error 1 "USB disk '${label}' not found"
 fi
 
-if ! isoinfo -d -i "${iso}" >/dev/null 2>&1
+if [[ $(file --mime-type -b "$iso") != "application/x-iso9660-image" ]]
 then
 	error 2 "ISO image '${iso}' not found or not a valid ISO image"
 fi
